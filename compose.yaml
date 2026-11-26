@@ -1,0 +1,14 @@
+services:
+  sdk:
+    image: vitasdk/vitasdk:2026.08-20260815
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+      # The pinned decomp (git submodule), read-only: the build copies what it changes into build/.
+      - ./decomp:/workspace/decomp:ro
+    command:
+      - sh
+      - -ec
+      - |
+        cmake -S . -B build/vita -G Ninja -DCMAKE_TOOLCHAIN_FILE="$$VITASDK/share/vita.toolchain.cmake" $${CMAKE_ARGS:-}
+        cmake --build build/vita

@@ -1,0 +1,4 @@
+[submodule "decomp"]
+	path = decomp
+	url = https://github.com/tangosdev/sm64ds-decomp.git
+	shallow = true

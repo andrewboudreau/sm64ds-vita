@@ -1,0 +1,44 @@
+# Decomp functions port/sdk replaces natively. cmake/vita.cmake weakens them in the game lib
+# (objcopy --weaken-symbols), so the platform's definition wins at link time.
+# Ticks and alarms run on host time (port/sdk/os.c).
+OS_InitTick
+OSi_CountUpTick
+OS_GetTick
+OS_GetTickLo
+OS_InitAlarm
+OS_IsAlarmAvailable
+OS_CreateAlarm
+OSi_SetTimer
+OSi_InsertAlarm
+OS_SetAlarm
+OS_CancelAlarm
+OSi_ArrangeTimer
+# The DS's fixed arena bounds, translated to the platform's blocks; no main-ex arena.
+OS_GetInitArenaLo
+OS_GetInitArenaHi
+OS_InitArenaEx
+# OS_Init without the ARM7 link, cartridge slot and power management; no lock words to set up.
+OS_Init
+OS_InitLock
+# These find their variable arguments on the stack after the format (mwcc's layout):
+# platform/libc.c packs a C va_list into the same word array.
+OS_SPrintf
+nds_printf
+# Overlay code is native: a load resets the overlay's ROM data and runs its initializers (romload.c).
+FS_LoadOverlay
+FS_UnloadOverlay
+# ROM files and tables are read from the ROM in memory, synchronously (romload.c).
+FSi_ReadRomCallback
+# DMA runs at once in port/sdk/mi.c, as a copy or a feed to the geometry engine.
+MIi_DmaSetParams
+MIi_DmaSetParams_wait
+# Geometry command lists go to the 3D engine whole (port/sdk/mi.c).
+MI_SendGXCommand
+MI_SendGXCommandAsync
+# The PXI link and the ARM7's answers (port/sdk/arm7.c).
+PXI_Init
+PXI_InitFifo
+PXI_SetFifoRecvCallback
+PXI_IsCallbackReady
+PXI_SendWordByFifo
+PXIi_HandlerRecvFifoNotEmpty

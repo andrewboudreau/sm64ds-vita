@@ -1,0 +1,10 @@
+/build/
+__pycache__/
+
+# Local only: the Vita address, the sibling PC port mount, and anything from the game or the device.
+/.vita-ip
+/compose.override.yaml
+*.nds
+*.vpk
+*.psp2dmp
+*.psp2dmp.tmp

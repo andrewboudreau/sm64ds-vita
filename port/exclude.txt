@@ -1,0 +1,13 @@
+# Decomp TUs left out of the Vita build: the toolchain or the platform layer provides them.
+# One path per line, relative to the decomp's src/. Reasons in the comment above each group.
+
+# mwcc's C++ array runtime (needs exceptions). GCC's libsupc++ provides __cxa_vec_*.
+lib/runtime/__cxa_vec_cleanup.cpp
+lib/runtime/__cxa_vec_ctor.cpp
+lib/runtime/__cxa_vec_new.cpp
+unnamed/arm9/0207/func_02073300.cpp
+unnamed/arm9/0207/func_02073534.cpp
+__cxa_vec_delete.cpp
+# mwcc's std::terminate and type_info classes. GCC's libsupc++ defines the same names.
+lib/runtime/NMWException.cpp
+typeinfo.cpp

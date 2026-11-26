@@ -1,0 +1,15 @@
+# objcopy --redefine-syms for the game library (cmake/vita.cmake).
+#
+# The game's operator new/delete (src/.../Heap.cpp) allocate from the DS game heap. Renamed, so the
+# game's own new/delete still reach them while the host's C++ code (vitaGL, the shader libraries'
+# static constructors that run before main) gets libstdc++'s.
+_Znwj port_game_Znwj
+_Znaj port_game_Znaj
+_ZdlPv port_game_ZdlPv
+_ZdaPv port_game_ZdaPv
+# GCC emits sized deletes, which mwcc never did: port/sdk/boot.c forwards them to the game's delete.
+_ZdlPvj port_game_ZdlPvj
+_ZdaPvj port_game_ZdaPvj
+# libsupc++'s array helpers allocate from the host heap, which the game's delete[] cannot free: a game
+# call to __cxa_vec_new must fail to link (tools/portify_fixes.py rewrites the one the decomp spells by hand).
+__cxa_vec_new port_game_cxa_vec_new_host_heap

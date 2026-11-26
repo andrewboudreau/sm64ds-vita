@@ -1,0 +1,20 @@
+# C library functions the game lib defines that newlib also provides. cmake/vita.cmake runs
+# objcopy --localize-symbols with this list, so the game's copies stay private to their own TUs.
+# The game keeps wcstombs/wctomb (16-bit wchar_t) and rand. Its vsnprintf takes the CodeWarrior
+# argument array instead of a va_list, so it is local too: only nds_vprintf (crash screen) uses it.
+memchr
+memcmp
+memcpy
+memset
+strchr
+strcmp
+strcpy
+strlen
+strncpy
+abs
+fabs
+abort
+exit
+fflush
+raise
+vsnprintf
